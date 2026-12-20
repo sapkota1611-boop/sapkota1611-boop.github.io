@@ -219,6 +219,7 @@
     .chips li { background: var(--bg); color: var(--muted); border: 1px solid var(--line); padding: 5px 13px; border-radius: 999px; font-size: 14px; }
     /* Projects */
     .project { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: start; max-width: 900px; margin: 0 auto; }
+    .project + .project { margin-top: 26px; }
     .project .icon { margin-bottom: 0; }
     .project p.desc { color: var(--muted); margin: 4px 0 16px; }
     .project .btns { margin-top: 22px; }
@@ -454,6 +455,23 @@
           </ul>
           <div class="btns">
             <a class="btn solid" href="mar.html">Try the simulator</a>
+          </div>
+        </div>
+      </div>
+      <div class="card project reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="M9 13l2 2 4-4"/></svg></div>
+        <div>
+          <h3>Med Pass Practice</h3>
+          <p class="sub">A free scenario for nursing students</p>
+          <p class="desc">Take care of a patient with dangerously low potassium. Read the chart, decide which of seven medications to give or hold, handle what happens during the shift, and see your score with the reasoning behind every answer.</p>
+          <ul class="chips">
+            <li>Fluids &amp; electrolytes</li>
+            <li>10–15 minutes</li>
+            <li>Clinical judgment</li>
+            <li>Scored results</li>
+          </ul>
+          <div class="btns">
+            <a class="btn solid" href="practice.html">Play the scenario</a>
           </div>
         </div>
       </div>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Med Pass Practice | Sitashma Sapkota</title>
+  <meta name="description" content="A free medication pass scenario for nursing students. Read the chart, decide what to give or hold, and see what you caught.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #2b3039; --card: #323843; --card-2: #3a414d;
+      --text: #eef1f4; --muted: #b3bbc5; --line: #4a5260;
+      --accent: #d8bb8f; --accent-dark: #c4a274; --on-accent: #2b2620;
+      --bad: #ff8a8d; --bad-bg: rgba(239,93,97,.15);
+      --ok: #5fd0a0; --ok-bg: rgba(69,192,138,.14);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f7f8; --card: #ffffff; --card-2: #eef2f4;
+      --text: #222831; --muted: #55606c; --line: #cdd5db;
+      --accent: #86643c; --accent-dark: #6e5130; --on-accent: #ffffff;
+      --bad: #b52723; --bad-bg: rgba(201,48,44,.09);
+      --ok: #17714a; --ok-bg: rgba(29,138,90,.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font: 17px/1.55 "Jost", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); }
+    button, input, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; gap: 18px; min-height: 64px; }
+    header b { font-size: 19px; }
+    header a { text-decoration: none; color: var(--muted); font-size: 15px; }
+    header a:hover { color: var(--accent); }
+    .theme { margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 9px; padding: 5px 12px; cursor: pointer; font-size: 14px; }
+
+    .btn { display: inline-block; border: 1px solid var(--accent); background: transparent; border-radius: 10px; padding: 11px 22px; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: var(--card-2); }
+    .btn.main { background: var(--accent); color: var(--on-accent); }
+    .btn.main:hover { background: var(--accent-dark); }
+    .btn:disabled { opacity: .6; cursor: default; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+    .msg { color: var(--bad); font-weight: 500; }
+
+    /* Start screen */
+    .start { max-width: 700px; padding: 64px 0 80px; }
+    .start h1 { font-size: clamp(38px, 7vw, 58px); font-weight: 800; }
+    .start .meta { color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+    .start p { margin-top: 18px; font-size: 19px; }
+    .start ul { margin: 18px 0 0 22px; }
+    .small { color: var(--muted); font-size: 15px !important; }
+
+    /* Play screen */
+    .play { display: grid; grid-template-columns: minmax(330px, 400px) minmax(0, 1fr); gap: 36px; align-items: start; padding: 28px 0 80px; }
+    .chart { background: var(--card); border: 1px solid var(--line); border-radius: 14px; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+    .chart summary { padding: 14px 18px; cursor: pointer; font-weight: 700; }
+    .chart .in { padding: 0 18px 18px; font-size: 15px; }
+    .chart .who { color: var(--muted); }
+    .allergy { background: var(--bad-bg); color: var(--bad); font-weight: 700; border-radius: 8px; padding: 6px 10px; margin: 10px 0; }
+    .chart h3 { font-size: 15px; margin: 18px 0 6px; color: var(--accent); }
+    .chart table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .chart th, .chart td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .chart thead th { color: var(--muted); font-weight: 600; font-size: 13.5px; }
+    .chart tbody th { font-weight: 500; }
+    .chart tbody th small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
+    .chart td.flag { color: var(--bad); font-weight: 700; }
+    .chart dt { font-weight: 700; margin-top: 9px; }
+
+    .where { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px; }
+    .bar { height: 5px; background: var(--card-2); border-radius: 3px; margin: 8px 0 26px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--accent); }
+    .task h2 { font-size: 30px; font-weight: 800; }
+    .task h2:focus { outline: none; }
+    .story { margin-top: 10px; max-width: 65ch; }
+    fieldset { border: 0; min-width: 0; margin-top: 22px; }
+    legend { font-weight: 700; font-size: 19px; margin: 0 0 12px; padding: 0; }
+    .opt { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 12px 15px; margin-top: 9px; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt:has(input:checked) { border-color: var(--accent); background: var(--card-2); box-shadow: inset 0 0 0 1px var(--accent); }
+    input[type=radio] { accent-color: var(--accent); width: 18px; height: 18px; flex: none; margin-top: 4px; }
+
+    /* Medication pass */
+    .med { border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin-top: 12px; }
+    .med summary { display: flex; gap: 12px; align-items: center; padding: 14px 18px; cursor: pointer; list-style: none; }
+    .med summary::-webkit-details-marker { display: none; }
+    .med summary span:first-child { flex: 1; min-width: 0; }
+    .med summary b { display: block; font-size: 18px; }
+    .med summary small { color: var(--muted); font-size: 15px; }
+    .state { font-size: 14px; font-weight: 600; color: var(--muted); text-align: right; }
+    .state.done { color: var(--accent); }
+    .med .in { padding: 0 18px 18px; border-top: 1px solid var(--line); }
+    .med fieldset { margin-top: 16px; }
+    .med legend { font-size: 16px; margin: 0 0 6px; }
+    .med .opt { background: transparent; padding: 9px 13px; margin-top: 7px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .two .opt { font-weight: 600; }
+    .num { display: flex; align-items: center; gap: 10px; }
+    .num input { width: 120px; }
+    input[type=number], textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; }
+
+    /* Debrief */
+    .end { max-width: 800px; padding: 44px 0 80px; }
+    .end h1 { font-size: clamp(32px, 6vw, 46px); font-weight: 800; }
+    .end h2 { font-size: 25px; margin: 44px 0 6px; }
+    .score { font-size: 21px; margin-top: 12px; }
+    .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 26px; }
+    .parts b { display: block; font-size: 27px; font-variant-numeric: tabular-nums; }
+    .parts span { color: var(--muted); font-size: 15px; }
+    .harm { background: var(--bad-bg); border-radius: 12px; padding: 16px 20px; margin-top: 28px; }
+    .harm h2 { margin: 0 0 4px; font-size: 20px; color: var(--bad); }
+    .harm ul, .keep { margin-left: 20px; }
+    .harm li, .keep li { margin-top: 7px; }
+    .item { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    .item h3 { font-size: 18px; display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
+    .mark { font-size: 14px; font-weight: 700; border-radius: 7px; padding: 2px 9px; white-space: nowrap; }
+    .mark.y { background: var(--ok-bg); color: var(--ok); }
+    .mark.n { background: var(--bad-bg); color: var(--bad); }
+    .mark.p { background: var(--card-2); color: var(--text); }
+    .item p { margin-top: 7px; max-width: 68ch; }
+    .item .ans { color: var(--muted); font-size: 16px; }
+    .survey { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-top: 44px; }
+    .survey h2 { margin: 0; }
+    .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pick .opt { margin: 0; padding: 8px 14px; background: transparent; }
+    .survey legend, .survey .lab { display: block; font-size: 16px; font-weight: 700; margin: 0 0 8px; }
+    .survey .lab { margin-top: 22px; }
+    .survey textarea { width: 100%; min-height: 84px; resize: vertical; }
+    .hp { position: absolute; left: -9999px; }
+
+    @media (max-width: 900px) {
+      .play { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 16px; }
+      .chart { top: 8px; max-height: 62vh; z-index: 5; box-shadow: 0 8px 22px rgba(0,0,0,.22); }
+    }
+    @media (max-width: 520px) {
+      .parts { grid-template-columns: 1fr; gap: 10px; }
+      .parts div { display: flex; align-items: baseline; gap: 10px; }
+      header .wrap { gap: 12px; }
+      .med summary { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <b>Med Pass Practice</b>
+      <a href="index.html">Portfolio</a>
+      <button class="theme" id="theme" type="button">Light / dark</button>
+    </div>
+  </header>
+  <main class="wrap" id="app"><noscript>This practice scenario needs JavaScript turned on.</noscript></main>
+  <script src="practice-data.js"></script>
+  <script src="practice.js"></script>
+</body>
+</html>
