@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nurse Shortages and Wall Street | Sitashma Sapkota</title>
+  <link rel="canonical" href="https://sitashmasapkota.com/nurse-staffing-research.html">
+  <meta name="description" content="Do health-care job openings move nurse-staffing stocks? A research article using 25 years of free public data from the Bureau of Labor Statistics and Yahoo Finance.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sitashmasapkota.com/nurse-staffing-research.html">
+  <meta property="og:title" content="Nurse Shortages and Wall Street">
+  <meta property="og:description" content="Do health-care job openings move nurse-staffing stocks? A research article by Sitashma Sapkota.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #2b3039; --card: #323843; --card-2: #3a414d;
+      --text: #eef1f4; --muted: #b3bbc5; --line: #4a5260;
+      --accent: #d8bb8f; --accent-dark: #c4a274; --on-accent: #2b2620;
+      --series: #7fb2f0; --grid: rgba(255,255,255,.08); --faint: #6c7480;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f7f8; --card: #ffffff; --card-2: #eef2f4;
+      --text: #222831; --muted: #55606c; --line: #cdd5db;
+      --accent: #86643c; --accent-dark: #6e5130; --on-accent: #ffffff;
+      --series: #2f6fc4; --grid: rgba(0,0,0,.08); --faint: #a9b1ba;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font: 18px/1.65 "Jost", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; gap: 18px; min-height: 64px; }
+    header b { font-size: 19px; }
+    header a { text-decoration: none; color: var(--muted); font-size: 15px; }
+    header a:hover { color: var(--accent); }
+    .theme { margin-left: auto; background: none; color: inherit; font: inherit; border: 1px solid var(--line); border-radius: 9px; padding: 5px 12px; cursor: pointer; font-size: 14px; }
+
+    article { max-width: 760px; margin: 0 auto; padding: 56px 20px 90px; }
+    .kicker { color: var(--accent); font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 800; line-height: 1.15; margin-top: 10px; text-wrap: balance; }
+    .byline { color: var(--muted); margin-top: 14px; font-size: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn { display: inline-block; border: 1px solid var(--accent); border-radius: 10px; padding: 10px 20px; font-weight: 600; text-decoration: none; font-size: 16px; }
+    .btn.main { background: var(--accent); color: var(--on-accent); }
+    .btn.main:hover { background: var(--accent-dark); }
+    .btn:not(.main):hover { background: var(--card-2); }
+    .abstract { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 26px; margin-top: 36px; }
+    .abstract h2 { margin-top: 0; font-size: 20px; }
+    h2 { font-size: 27px; font-weight: 700; margin-top: 52px; line-height: 1.25; }
+    p, ul, ol { margin-top: 16px; }
+    ul, ol { padding-left: 24px; }
+    li { margin-top: 8px; }
+    .tbl { overflow-x: auto; margin-top: 20px; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    thead th { background: var(--card-2); font-weight: 600; font-size: 14.5px; }
+    td.n, th.n { text-align: right; white-space: nowrap; }
+    figure { margin: 28px 0 8px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 18px 14px; }
+    figcaption b { display: block; font-size: 18px; line-height: 1.3; }
+    figcaption span { color: var(--muted); font-size: 15px; }
+    .key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14.5px; color: var(--muted); margin-top: 10px; }
+    .key i { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+    .chart-svg { display: block; width: 100%; height: auto; margin-top: 10px; font: 13px "Jost", system-ui, sans-serif; }
+    .chart-svg.big { font-size: 17px; }
+    .scroll { overflow-x: auto; }
+    @media (max-width: 600px) { .chart-svg { min-width: 600px; } .scroll::after { content: "Swipe to see the whole chart"; display: block; font-size: 13px; color: var(--muted); } }
+    .chart-svg .grid { stroke: var(--grid); }
+    .chart-svg .axis { stroke: var(--faint); }
+    .chart-svg .ref { stroke: var(--faint); stroke-dasharray: 3 4; }
+    .chart-svg .leader { stroke: var(--faint); }
+    .chart-svg .tick, .chart-svg .note { fill: var(--muted); }
+    .chart-svg .l-spx { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+    .chart-svg .l-open { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 3; }
+    .chart-svg .l-amn { fill: none; stroke: var(--series); stroke-width: 2.6; }
+    .chart-svg .d-open { fill: var(--muted); }
+    .chart-svg .d-amn { fill: var(--series); }
+    .chart-svg .d-off { fill: var(--faint); }
+    .chart-svg .lab-amn { fill: var(--series); font-weight: 600; }
+    .chart-svg .fit { stroke: var(--muted); stroke-dasharray: 6 4; }
+    .source { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+    .refs li { font-size: 15.5px; overflow-wrap: anywhere; }
+    .disclaimer { color: var(--muted); font-style: italic; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; padding: 24px 0 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <b>Research</b>
+      <a href="index.html">Portfolio</a>
+      <a href="index.html#projects">Projects</a>
+      <button class="theme" id="theme" type="button">Light / dark</button>
+    </div>
+  </header>
+
+  <main>
+  <article>
+    <p class="kicker">Economics · Data · Stock market</p>
+    <h1>Nurse Shortages and Wall Street: Do Health-Care Job Openings Move Nurse-Staffing Stocks?</h1>
+    <p class="byline">Sitashma Sapkota · December 21, 2026</p>
+    <div class="actions">
+      <a class="btn main" href="nurse-staffing-research.docx" download>Download the Word version</a>
+      <a class="btn" href="index.html#projects">Back to projects</a>
+    </div>
+
+    <section class="abstract">
+      <h2>Abstract</h2>
+      <p>Over periods of a year, the stock of the largest U.S. nurse-staffing company tracks the national demand for health-care workers. From month to month, the two barely move together. I compare monthly job openings in U.S. health care and social assistance, from the Bureau of Labor Statistics' JOLTS survey, with stock returns for AMN Healthcare from December 2001 to October 2026 (299 months). I also compare openings with three hospital operators and a health-care sector fund.</p>
+      <p>In a given month, a change in openings explains only about 1% of the movement in AMN's return beyond the overall market. Neither series reliably moves first. Over rolling 12-month windows, the link is much stronger: a 10% rise in openings goes with AMN beating the S&amp;P 500 by about 11 percentage points (correlation 0.41). In 17 of 24 calendar years, openings and AMN's performance against the market moved in the same direction. The relationship held before COVID-19, but it was weaker then. It was clearest during the travel-nurse boom and bust: openings rose 82% from February 2020 to a peak in March 2022. AMN then fell 52% while the S&amp;P 500 rose 84%. Published job-openings data did not predict AMN's next-month return. This fits the idea that markets price in labor-market news quickly.</p>
+    </section>
+
+    <h2>Introduction</h2>
+    <p>Every nurse who worked through 2020–2022 remembers the travel-nurse boom. Hospitals ran short of staff, and agencies sent nurses wherever the next surge hit. Some of those nurses were paid $5,000 to $10,000 a week (<a href="https://www.healthaffairs.org/content/forefront/covid-19-s-impact-nursing-shortages-rise-travel-nurses-and-price-gouging">Yang &amp; Mason, 2022</a>). The companies that place them are businesses too, and some of them trade on the stock market. AMN Healthcare, the largest of them, saw yearly revenue grow from $2.22 billion in 2019 (<a href="https://ir.amnhealthcare.com/2020-02-13-AMN-Healthcare-Announces-Fourth-Quarter-And-Full-Year-2019-Results">AMN, 2020</a>) to $5.24 billion in 2022 (<a href="https://sec.gov/Archives/edgar/data/1142750/000095014223000435/eh230330592_ex9901.htm">AMN, 2023</a>).</p>
+    <p>That makes nurse-staffing stocks an unusual window on the nursing labor market. When hospitals cannot fill positions, they pay agencies to fill them, so staffing companies earn more. If investors watch the same signals, the stock price should rise and fall with hospitals' demand for workers.</p>
+    <p>This article asks one question: <strong>do changes in health-care job openings move the stock price of nurse-staffing companies, and if so, over what time span?</strong> It also asks whether hospital stocks, the companies that pay those staffing bills, react the opposite way. And it checks whether publicly released job-openings data could have been used to predict the next month's stock moves.</p>
+    <p>The answer matters beyond investing. If a staffing stock tracks labor demand, its price is a fast, free, daily signal of how tight the nursing market is. Government labor data, by contrast, arrives about five weeks late.</p>
+
+    <h2>Background and earlier work</h2>
+    <p>Three bodies of work frame this question. None of them tests it directly.</p>
+    <p><strong>The nursing shortage and travel nursing.</strong> Hospitals were short of nurses before 2020, and COVID-19 made it worse. Yang and Mason (<a href="https://www.healthaffairs.org/content/forefront/covid-19-s-impact-nursing-shortages-rise-travel-nurses-and-price-gouging">2022</a>) describe nurses leaving staff jobs for higher-paying travel contracts. They also describe hospitals and some state lawmakers asking whether the rates agencies charged amounted to price gouging. The National Council of State Boards of Nursing (NCSBN) surveyed nurses in its 2022 workforce study. It estimates that about 100,000 registered nurses left the workforce during the pandemic, and that close to 900,000 more intended to leave by 2027 (<a href="https://www.ncsbn.org/news/ncsbn-research-projects-significant-nursing-workforce-shortages-and-crisis">NCSBN, 2023</a>).</p>
+    <p><strong>How stocks react to labor-market news.</strong> The efficient-markets view holds that prices quickly take in public information (<a href="https://ideas.repec.org/a/bla/jfinan/v25y1970i2p383-417.html">Fama, 1970</a>). If that is true, a government report published weeks after the fact should not predict future returns. Boyd, Hu and Jagannathan (<a href="https://ideas.repec.org/a/bla/jfinan/v60y2005i2p649-672.html">2005</a>) show that the market's reaction to unemployment news depends on the state of the economy. The same news can be good or bad for stocks. That warns against expecting one fixed relationship across all periods.</p>
+    <p><strong>The staffing industry itself.</strong> The business has been unstable since the boom ended. In December 2024, Aya Healthcare, a private company, agreed to buy Cross Country Healthcare, AMN's main listed competitor. It ended the deal in December 2025 after a review by the Federal Trade Commission (<a href="https://www.staffingindustry.com/editorial/healthcare-staffing-report/aya-healthcare-terminates-merger-agreement-with-cross-country-healthcare-">Staffing Industry Analysts, 2025</a>). The private-equity firm Knox Lane then took Cross Country private. The deal closed in July 2026 and Nasdaq suspended the stock (<a href="https://www.staffingindustry.com/editorial/healthcare-staffing-report/cross-country-to-go-private-in-transaction-valued-at-437m">Staffing Industry Analysts, 2026</a>; <a href="https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-513">Nasdaq, 2026</a>). AMN is now the only large U.S. nurse-staffing company with a long public price history.</p>
+    <p>I did not find published research that links health-care job openings to staffing-company stock returns. This article tries to fill that small gap with free public data.</p>
+
+    <h2>Data and methods</h2>
+    <p>All data are free and public. I downloaded them on 21 December 2026 and analyzed them with a short Node.js script.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Series</th><th>What it measures</th><th>Source</th><th>Span used</th></tr></thead>
+      <tbody>
+        <tr><td>Job openings, health care and social assistance (JTS6200JOL)</td><td>Unfilled positions on the last business day of the month, seasonally adjusted, thousands</td><td><a href="https://fred.stlouisfed.org/series/JTS6200JOL">BLS JOLTS via FRED</a></td><td>Dec 2000 – Oct 2026</td></tr>
+        <tr><td>Quits, health care and social assistance (JTS6200QUL)</td><td>Workers who left voluntarily, thousands</td><td><a href="https://fred.stlouisfed.org/series/JTS6200QUL">BLS JOLTS via FRED</a></td><td>Dec 2000 – Oct 2026</td></tr>
+        <tr><td>AMN Healthcare (AMN)</td><td>Monthly adjusted closing price</td><td>Yahoo Finance</td><td>Nov 2001 – Oct 2026</td></tr>
+        <tr><td>Hospital operators: HCA, Universal Health Services (UHS), Tenet (THC)</td><td>Monthly adjusted closing price</td><td>Yahoo Finance</td><td>2000 (HCA from Mar 2011) – Oct 2026</td></tr>
+        <tr><td>Health Care Select Sector SPDR (XLV)</td><td>Health-care sector fund</td><td>Yahoo Finance</td><td>2000 – Oct 2026</td></tr>
+        <tr><td>S&amp;P 500 index (^GSPC)</td><td>Overall stock market</td><td>Yahoo Finance</td><td>2000 – Oct 2026</td></tr>
+      </tbody>
+    </table></div>
+    <p>JOLTS counts a job as open only if a specific position exists, it could start within 30 days, and the employer is actively recruiting from outside (<a href="https://www.bls.gov/jlt/jltdef.htm">BLS definitions</a>). Openings that employers plan to fill with agency or contract workers are excluded. So the series measures hospitals' demand for their own staff, which is the gap agencies are paid to fill. The health-care series also includes social assistance (for example, child care), so it is a broad measure. Each month's figures come out about five weeks after the month ends (<a href="https://www.bls.gov/jlt/">BLS JOLTS</a>).</p>
+    <p><strong>Measures.</strong> For each stock I compute the monthly return, the percentage change in price. <em>Excess return</em> is the stock's return minus the S&amp;P 500's. It shows whether the stock did better or worse than the market as a whole. For openings I use the percentage change (log change) from one month to the next, and over 12 months.</p>
+    <p><strong>Tests.</strong></p>
+    <ol>
+      <li><strong>Same-month link.</strong> A regression of each stock's monthly return on the market's return and the change in openings. Including the market separates the labor-market signal from general market swings.</li>
+      <li><strong>Who moves first.</strong> Correlations between AMN's excess return and the change in openings, shifted from 6 months earlier to 6 months later. If the stock leads, the market is anticipating the data.</li>
+      <li><strong>Could the data predict returns?</strong> A regression of AMN's excess return on the openings change from two and three months earlier, the first months in which the data would have been public.</li>
+      <li><strong>Year-over-year link.</strong> AMN's 12-month excess return against the 12-month change in openings, using every month and also non-overlapping calendar years.</li>
+      <li><strong>Three periods.</strong> The same tests before COVID (Jan 2002 – Feb 2020), during the boom (Mar 2020 – Apr 2022, ending just after openings peaked) and after it (May 2022 – Oct 2026).</li>
+    </ol>
+    <p>When returns overlap, or are measured month after month, nearby observations are not independent. Ordinary standard errors then overstate how certain the results are. I therefore use Newey–West standard errors (<a href="https://ideas.repec.org/a/ecm/emetrp/v55y1987i3p703-08.html">Newey &amp; West, 1987</a>), with 3 lags for monthly tests and 12 for yearly ones. As a rule of thumb, a <em>t</em>-statistic above about 2 in absolute value means the result is unlikely to be chance.</p>
+
+    <h2>Results</h2>
+    <p><strong>The big picture: AMN rode the boom up and fell further than the labor market did.</strong> Health-care job openings were about 1.16 million in February 2020. They fell to 855,000 in April 2020, the low point of the first COVID wave, then rose to a record 2.11 million in March 2022. AMN's stock peaked seven months later, in October 2022, at a monthly close of $125.50. Openings then cooled to 1.53 million by October 2026, still about 30% above their 2019 average. AMN fell much harder: it closed October 2026 at $47.11, below its pre-pandemic level.</p>
+    <figure>
+      <figcaption><b>AMN rose with health-care job openings, then fell far below them</b><span>Index, 2019 average = 100. Monthly, January 2015 to October 2026.</span></figcaption>
+      <div class="key"><span><i style="border-color: var(--series)"></i>AMN Healthcare stock</span><span><i style="border-color: var(--muted); border-top-style: dashed"></i>Health-care job openings</span><span><i style="border-color: var(--faint)"></i>S&amp;P 500</span></div>
+      <div class="scroll"><svg viewBox="0 0 760 370" role="img" aria-labelledby="c1t" class="chart-svg"><title id="c1t">Line chart, January 2015 to October 2026, indexed to the 2019 average. AMN Healthcare's stock rose with health-care job openings to a peak in October 2022, then fell to 85, while openings ended at 129 and the S&amp;P 500 at 258.</title><line x1="44" x2="650" y1="330" y2="330" class="grid"/><text x="36" y="334" text-anchor="end" class="tick">0</text><line x1="44" x2="650" y1="278.3333333333333" y2="278.3333333333333" class="grid"/><text x="36" y="282.3333333333333" text-anchor="end" class="tick">50</text><line x1="44" x2="650" y1="226.66666666666669" y2="226.66666666666669" class="grid"/><text x="36" y="230.66666666666669" text-anchor="end" class="tick">100</text><line x1="44" x2="650" y1="175" y2="175" class="grid"/><text x="36" y="179" text-anchor="end" class="tick">150</text><line x1="44" x2="650" y1="123.33333333333334" y2="123.33333333333334" class="grid"/><text x="36" y="127.33333333333334" text-anchor="end" class="tick">200</text><line x1="44" x2="650" y1="71.66666666666663" y2="71.66666666666663" class="grid"/><text x="36" y="75.66666666666663" text-anchor="end" class="tick">250</text><line x1="44" x2="650" y1="20" y2="20" class="grid"/><text x="36" y="24" text-anchor="end" class="tick">300</text><line x1="44" x2="650" y1="226.66666666666669" y2="226.66666666666669" class="ref"/><line x1="310.468085106383" x2="310.468085106383" y1="20" y2="330" class="ref"/><text x="315.468085106383" y="322" class="note">COVID-19, Mar 2020</text><text x="44" y="350" text-anchor="middle" class="tick">2015</text><text x="95.57446808510639" y="350" text-anchor="middle" class="tick">2016</text><text x="147.14893617021278" y="350" text-anchor="middle" class="tick">2017</text><text x="198.72340425531914" y="350" text-anchor="middle" class="tick">2018</text><text x="250.29787234042553" y="350" text-anchor="middle" class="tick">2019</text><text x="301.87234042553195" y="350" text-anchor="middle" class="tick">2020</text><text x="353.4468085106383" y="350" text-anchor="middle" class="tick">2021</text><text x="405.02127659574467" y="350" text-anchor="middle" class="tick">2022</text><text x="456.59574468085106" y="350" text-anchor="middle" class="tick">2023</text><text x="508.17021276595744" y="350" text-anchor="middle" class="tick">2024</text><text x="559.7446808510639" y="350" text-anchor="middle" class="tick">2025</text><text x="611.3191489361702" y="350" text-anchor="middle" class="tick">2026</text><path d="M44.0 259.8 L48.3 256.0 L52.6 257.3 L56.9 256.6 L61.2 255.9 L65.5 257.5 L69.8 256.0 L74.1 260.7 L78.4 262.4 L82.7 256.8 L87.0 256.8 L91.3 258.1 L95.6 261.8 L99.9 262.0 L104.2 257.6 L108.5 257.4 L112.8 256.2 L117.1 256.2 L121.4 253.5 L125.7 253.6 L130.0 253.7 L134.3 255.2 L138.6 252.7 L142.9 251.3 L147.1 249.8 L151.4 246.8 L155.7 246.9 L160.0 246.1 L164.3 245.2 L168.6 244.8 L172.9 243.1 L177.2 243.1 L181.5 241.3 L185.8 239.4 L190.1 236.9 L194.4 236.0 L198.7 230.7 L203.0 234.5 L207.3 237.1 L211.6 236.9 L215.9 234.8 L220.2 234.4 L224.5 230.9 L228.8 227.9 L233.1 227.5 L237.4 234.6 L241.7 233.0 L246.0 241.9 L250.3 234.9 L254.6 232.0 L258.9 230.3 L263.2 226.4 L267.5 233.2 L271.8 226.6 L276.1 225.2 L280.4 227.1 L284.7 225.3 L289.0 223.2 L293.3 219.5 L297.6 216.3 L301.9 216.5 L306.2 226.0 L310.5 239.1 L314.8 227.6 L319.1 222.9 L323.4 221.0 L327.7 215.0 L332.0 206.9 L336.3 211.7 L340.6 215.0 L344.9 202.6 L349.1 197.9 L353.4 199.4 L357.7 196.0 L362.0 190.3 L366.3 183.0 L370.6 182.1 L374.9 178.8 L379.2 175.4 L383.5 171.0 L387.8 178.5 L392.1 168.0 L396.4 169.4 L400.7 162.4 L405.0 171.2 L409.3 176.1 L413.6 170.7 L417.9 184.7 L422.2 184.7 L426.5 196.9 L430.8 184.7 L435.1 190.9 L439.4 203.9 L443.7 193.8 L448.0 186.5 L452.3 194.9 L456.6 186.6 L460.9 190.4 L465.2 185.4 L469.5 183.4 L473.8 183.0 L478.1 173.4 L482.4 168.6 L486.7 171.5 L491.0 179.1 L495.3 182.5 L499.6 169.3 L503.9 162.2 L508.2 159.6 L512.5 150.7 L516.8 145.2 L521.1 152.9 L525.4 144.4 L529.7 137.9 L534.0 135.7 L538.3 131.3 L542.6 127.4 L546.9 129.3 L551.1 117.9 L555.4 123.1 L559.7 117.5 L564.0 120.5 L568.3 132.6 L572.6 134.1 L576.9 122.1 L581.2 111.8 L585.5 107.0 L589.8 102.8 L594.1 94.7 L598.4 89.4 L602.7 89.1 L607.0 89.2 L611.3 85.9 L615.6 88.1 L619.9 100.4 L624.2 76.4 L628.5 63.4 L632.8 66.2 L637.1 66.6 L641.4 59.7 L645.7 60.9 L650.0 63.4" class="l-spx"/><path d="M44.0 259.0 L48.3 258.3 L52.6 259.0 L56.9 251.2 L61.2 252.5 L65.5 251.4 L69.8 238.9 L74.1 248.0 L78.4 244.4 L82.7 247.2 L87.0 243.4 L91.3 248.3 L95.6 234.6 L99.9 252.4 L104.2 245.3 L108.5 244.4 L112.8 243.7 L117.1 245.5 L121.4 241.3 L125.7 245.9 L130.0 243.2 L134.3 233.8 L138.6 234.3 L142.9 234.5 L147.1 236.1 L151.4 232.6 L155.7 241.8 L160.0 241.5 L164.3 243.2 L168.6 235.7 L172.9 239.8 L177.2 237.1 L181.5 239.1 L185.8 239.6 L190.1 242.1 L194.4 237.2 L198.7 239.0 L203.0 234.7 L207.3 232.5 L211.6 232.8 L215.9 234.3 L220.2 232.6 L224.5 232.6 L228.8 232.2 L233.1 225.6 L237.4 230.1 L241.7 228.4 L246.0 223.7 L250.3 221.9 L254.6 233.5 L258.9 222.0 L263.2 219.2 L267.5 222.3 L271.8 227.5 L276.1 227.4 L280.4 224.9 L284.7 233.2 L289.0 227.8 L293.3 228.9 L297.6 231.2 L301.9 225.3 L306.2 229.3 L310.5 238.6 L314.8 255.5 L319.1 249.5 L323.4 239.5 L327.7 235.0 L332.0 231.7 L336.3 233.4 L340.6 226.0 L344.9 224.6 L349.1 229.5 L353.4 224.4 L357.7 200.2 L362.0 214.7 L366.3 204.6 L370.6 191.9 L374.9 190.3 L379.2 183.4 L383.5 188.5 L387.8 174.9 L392.1 166.3 L396.4 164.4 L400.7 160.6 L405.0 164.3 L409.3 153.4 L413.6 146.6 L417.9 154.0 L422.2 152.4 L426.5 155.2 L430.8 149.0 L435.1 160.3 L439.4 150.0 L443.7 155.4 L448.0 163.8 L452.3 160.8 L456.6 174.5 L460.9 183.9 L465.2 179.4 L469.5 177.4 L473.8 185.3 L478.1 177.3 L482.4 174.8 L486.7 163.6 L491.0 173.8 L495.3 185.2 L499.6 179.8 L503.9 170.9 L508.2 169.3 L512.5 174.5 L516.8 181.4 L521.1 200.2 L525.4 186.4 L529.7 190.1 L534.0 197.4 L538.3 197.5 L542.6 217.0 L546.9 201.3 L551.1 197.5 L555.4 207.2 L559.7 201.6 L564.0 203.1 L568.3 215.7 L572.6 197.2 L576.9 189.5 L581.2 202.4 L585.5 217.3 L589.8 211.1 L594.1 206.6 L598.4 212.5 L602.7 210.4 L607.0 220.3 L611.3 214.2 L615.6 219.4 L619.9 210.0 L624.2 196.0 L628.5 199.9 L632.8 209.5 L637.1 201.7 L641.4 198.1 L645.7 203.8 L650.0 196.4" class="l-open"/><path d="M44.0 295.0 L48.3 288.0 L52.6 287.1 L56.9 287.5 L61.2 280.5 L65.5 271.2 L69.8 275.2 L74.1 267.5 L78.4 274.2 L82.7 277.2 L87.0 275.1 L91.3 272.2 L95.6 277.6 L99.9 277.1 L104.2 267.5 L108.5 264.0 L112.8 260.6 L117.1 255.6 L121.4 251.3 L125.7 262.6 L130.0 270.7 L134.3 268.9 L138.6 268.0 L142.9 258.5 L147.1 263.4 L151.4 253.4 L155.7 254.5 L160.0 254.1 L164.3 262.5 L168.6 257.4 L172.9 261.4 L177.2 260.6 L181.5 245.0 L185.8 248.4 L190.1 236.6 L194.4 238.3 L198.7 230.2 L203.0 226.5 L207.3 224.4 L211.6 205.6 L215.9 224.9 L220.2 221.0 L224.5 217.5 L228.8 221.5 L233.1 228.2 L237.4 235.9 L241.7 211.5 L246.0 224.6 L250.3 209.5 L254.6 237.0 L258.9 242.4 L263.2 233.2 L267.5 239.9 L271.8 229.0 L276.1 230.7 L280.4 221.4 L284.7 222.9 L289.0 220.7 L293.3 219.3 L297.6 214.1 L301.9 204.7 L306.2 193.1 L310.5 222.4 L314.8 242.6 L319.1 247.4 L323.4 245.9 L327.7 227.8 L332.0 229.9 L336.3 221.2 L340.6 208.6 L344.9 208.8 L349.1 203.0 L353.4 195.9 L357.7 194.4 L362.0 192.9 L366.3 182.4 L370.6 165.0 L374.9 149.6 L379.2 143.0 L383.5 118.8 L387.8 116.5 L392.1 146.4 L396.4 117.9 L400.7 102.5 L405.0 141.4 L409.3 132.5 L413.6 135.9 L417.9 148.1 L422.2 149.7 L426.5 125.9 L430.8 120.9 L435.1 139.0 L439.4 132.8 L443.7 96.6 L448.0 99.9 L452.3 138.7 L456.6 151.8 L460.9 162.5 L465.2 175.6 L469.5 169.3 L473.8 153.3 L478.1 126.9 L482.4 130.7 L486.7 165.6 L491.0 171.5 L495.3 188.8 L499.6 203.8 L503.9 190.7 L508.2 192.4 L512.5 225.3 L516.8 213.8 L521.1 218.4 L525.4 225.9 L529.7 234.7 L534.0 204.2 L538.3 231.3 L542.6 251.2 L546.9 259.4 L551.1 281.5 L555.4 285.5 L559.7 278.9 L564.0 282.9 L568.3 284.5 L572.6 292.0 L576.9 290.7 L581.2 291.6 L585.5 295.9 L589.8 291.4 L594.1 293.9 L598.4 293.4 L602.7 299.0 L607.0 300.7 L611.3 290.4 L615.6 293.7 L619.9 295.9 L624.2 291.9 L628.5 276.1 L632.8 269.8 L637.1 267.5 L641.4 266.2 L645.7 263.2 L650.0 242.4" class="l-amn"/><circle cx="413.6170212765957" cy="146.58333333333334" r="4" class="d-open"/><line x1="413.6170212765957" y1="146.58333333333334" x2="302.468085106383" y2="107.83333333333334" class="leader"/><text x="298.468085106383" y="103.83333333333334" text-anchor="end" class="note">Openings peak, Mar 2022</text><circle cx="443.70212765957444" cy="96.57" r="4" class="d-amn"/><text x="451.70212765957444" y="88.57" class="lab-amn">AMN peak, Oct 2022</text><text x="658" y="67.39999999999998" class="note">S&amp;P 500 258</text><text x="658" y="200.39" class="note">Openings 129</text><text x="658" y="246.37333333333333" class="lab-amn">AMN 85</text></svg></div>
+      <p class="source">Sources: FRED series JTS6200JOL (BLS JOLTS); Yahoo Finance adjusted monthly closes for AMN and ^GSPC. Downloaded 21 December 2026.</p>
+    </figure>
+
+    <p><strong>Month to month, the link is weak.</strong> The table shows how much each stock's monthly return moved with a 1% change in openings that same month, after removing the market's influence.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Stock</th><th class="n">Months</th><th class="n">Market sensitivity (beta)</th><th class="n">Response to a 1% change in openings</th><th class="n">t-statistic</th></tr></thead>
+      <tbody>
+        <tr><td>AMN Healthcare (staffing)</td><td class="n">299</td><td class="n">0.85</td><td class="n">+0.17%</td><td class="n">2.0</td></tr>
+        <tr><td>Tenet (hospitals)</td><td class="n">299</td><td class="n">1.60</td><td class="n">+0.15%</td><td class="n">1.4</td></tr>
+        <tr><td>HCA (hospitals)</td><td class="n">187</td><td class="n">1.29</td><td class="n">+0.08%</td><td class="n">1.0</td></tr>
+        <tr><td>Universal Health Services (hospitals)</td><td class="n">299</td><td class="n">0.96</td><td class="n">+0.01%</td><td class="n">0.2</td></tr>
+        <tr><td>XLV (health-care sector fund)</td><td class="n">299</td><td class="n">0.67</td><td class="n">−0.03%</td><td class="n">−1.1</td></tr>
+      </tbody>
+    </table></div>
+    <p>AMN's response is positive and borderline significant (t = 2.0). The size is small: the change in openings explains only about 1% of the month-to-month variation in AMN's excess return. The hospital stocks show no reliable response, positive or negative.</p>
+    <p><strong>Neither series consistently moves first.</strong> I correlated AMN's excess return with openings changes from six months before to six months after. Every correlation was between −0.05 and +0.10, with no pattern suggesting that one side leads.</p>
+    <p><strong>Published data did not help predict returns.</strong> The openings figure for a month becomes public about five weeks later. Openings changes two months earlier had a weak, non-significant link with AMN's excess return (t = 1.7, explaining 1.0% of the variation). Three months earlier, the link was zero. By the time the report came out, it was too late to profit from it.</p>
+    <p><strong>Over a year, the link becomes clear.</strong> Comparing 12-month changes, a 10% rise in openings went with AMN beating the S&amp;P 500 by about 11 percentage points (correlation 0.41, t = 4.5 with Newey–West errors, 288 overlapping windows). Using only non-overlapping calendar years, the correlation is 0.52, and the two moved in the same direction in 17 of 24 years.</p>
+    <figure>
+      <figcaption><b>When openings rose over a year, AMN usually beat the market</b><span>One dot per calendar year, December to December, 2002–2025. Blue: AMN and openings moved the same way (17 of 24 years). Grey: they did not.</span></figcaption>
+      <div class="scroll"><svg viewBox="0 0 760 450" role="img" aria-labelledby="c2t" class="chart-svg big"><title id="c2t">Scatter plot of 24 calendar years, 2002 to 2025. In 17 of 24 years, AMN's performance against the S&amp;P 500 moved in the same direction as health-care job openings. Best-fit slope: 1.1 percentage points per 1% change in openings.</title><line x1="64" x2="740" y1="400" y2="400" class="grid"/><text x="56" y="404" text-anchor="end" class="tick">-100</text><line x1="64" x2="740" y1="323.2" y2="323.2" class="grid"/><text x="56" y="327.2" text-anchor="end" class="tick">-50</text><line x1="64" x2="740" y1="246.39999999999998" y2="246.39999999999998" class="axis"/><text x="56" y="250.39999999999998" text-anchor="end" class="tick">0</text><line x1="64" x2="740" y1="169.60000000000002" y2="169.60000000000002" class="grid"/><text x="56" y="173.60000000000002" text-anchor="end" class="tick">+50</text><line x1="64" x2="740" y1="92.79999999999995" y2="92.79999999999995" class="grid"/><text x="56" y="96.79999999999995" text-anchor="end" class="tick">+100</text><line x1="64" x2="740" y1="16" y2="16" class="grid"/><text x="56" y="20" text-anchor="end" class="tick">+150</text><line x1="131.60000000000002" x2="131.60000000000002" y1="16" y2="400" class="grid"/><text x="131.60000000000002" y="420" text-anchor="middle" class="tick">-20%</text><line x1="266.79999999999995" x2="266.79999999999995" y1="16" y2="400" class="axis"/><text x="266.79999999999995" y="420" text-anchor="middle" class="tick">0%</text><line x1="402" x2="402" y1="16" y2="400" class="grid"/><text x="402" y="420" text-anchor="middle" class="tick">+20%</text><line x1="537.2" x2="537.2" y1="16" y2="400" class="grid"/><text x="537.2" y="420" text-anchor="middle" class="tick">+40%</text><line x1="672.4" x2="672.4" y1="16" y2="400" class="grid"/><text x="672.4" y="420" text-anchor="middle" class="tick">+60%</text><text x="402" y="444" text-anchor="middle" class="note">Change in health-care job openings over the year</text><text x="14" y="208" transform="rotate(-90 14 208)" text-anchor="middle" class="note">AMN minus S&amp;P 500 return (percentage points)</text><line x1="64" y1="305.2889136987469" x2="740" y2="142.41761313317522" class="fit"/><text x="726.48" y="307.84000000000003" text-anchor="end" class="note">Dashed best-fit line: +1.1 pts per 1% more openings</text><circle cx="157.3" cy="269.3" r="6" class="d-amn"><title>2002: openings -16.2%, AMN vs market -14.9 points</title></circle><circle cx="193.8" cy="284.6" r="6" class="d-amn"><title>2003: openings -10.8%, AMN vs market -24.9 points</title></circle><circle cx="356.0" cy="271.4" r="6" class="d-off"><title>2004: openings +13.2%, AMN vs market -16.3 points</title></circle><text x="365.0" y="275.4" class="tick">2004</text><circle cx="301.3" cy="213.7" r="6" class="d-amn"><title>2005: openings +5.1%, AMN vs market +21.3 points</title></circle><circle cx="352.0" cy="207.1" r="6" class="d-amn"><title>2006: openings +12.6%, AMN vs market +25.6 points</title></circle><circle cx="280.3" cy="309.7" r="6" class="d-off"><title>2007: openings +2%, AMN vs market -41.2 points</title></circle><circle cx="111.3" cy="265.1" r="6" class="d-amn"><title>2008: openings -23%, AMN vs market -12.2 points</title></circle><text x="120.3" y="269.1" class="tick">2008</text><circle cx="199.2" cy="271.6" r="6" class="d-amn"><title>2009: openings -10%, AMN vs market -16.4 points</title></circle><circle cx="266.8" cy="315.5" r="6" class="d-off"><title>2010: openings 0%, AMN vs market -45 points</title></circle><circle cx="384.4" cy="289.1" r="6" class="d-off"><title>2011: openings +17.4%, AMN vs market -27.8 points</title></circle><text x="393.4" y="293.1" class="tick">2011</text><circle cx="345.9" cy="20.1" r="6" class="d-amn"><title>2012: openings +11.7%, AMN vs market +147.3 points</title></circle><text x="354.9" y="24.1" class="tick">2012</text><circle cx="151.9" cy="249.9" r="6" class="d-amn"><title>2013: openings -17%, AMN vs market -2.3 points</title></circle><circle cx="655.5" cy="212.8" r="6" class="d-amn"><title>2014: openings +57.5%, AMN vs market +21.9 points</title></circle><text x="664.5" y="216.8" class="tick">2014</text><circle cx="341.2" cy="155.6" r="6" class="d-amn"><title>2015: openings +11%, AMN vs market +59.1 points</title></circle><text x="350.2" y="159.6" class="tick">2015</text><circle cx="380.4" cy="224.4" r="6" class="d-amn"><title>2016: openings +16.8%, AMN vs market +14.3 points</title></circle><circle cx="247.9" cy="233.0" r="6" class="d-off"><title>2017: openings -2.8%, AMN vs market +8.7 points</title></circle><circle cx="364.8" cy="213.7" r="6" class="d-amn"><title>2018: openings +14.5%, AMN vs market +21.3 points</title></circle><circle cx="218.8" cy="275.4" r="6" class="d-amn"><title>2019: openings -7.1%, AMN vs market -18.9 points</title></circle><circle cx="279.6" cy="256.7" r="6" class="d-off"><title>2020: openings +1.9%, AMN vs market -6.7 points</title></circle><circle cx="729.2" cy="166.1" r="6" class="d-amn"><title>2021: openings +68.4%, AMN vs market +52.3 points</title></circle><text x="720.2" y="156.1" text-anchor="end" class="tick">2021</text><circle cx="266.1" cy="241.0" r="6" class="d-off"><title>2022: openings -0.1%, AMN vs market +3.5 points</title></circle><circle cx="226.9" cy="325.4" r="6" class="d-amn"><title>2023: openings -5.9%, AMN vs market -51.4 points</title></circle><text x="235.9" y="329.4" class="tick">2023</text><circle cx="112.0" cy="386.8" r="6" class="d-amn"><title>2024: openings -22.9%, AMN vs market -91.4 points</title></circle><text x="121.0" y="390.8" class="tick">2024</text><circle cx="195.1" cy="324.0" r="6" class="d-amn"><title>2025: openings -10.6%, AMN vs market -50.5 points</title></circle></svg></div>
+      <p class="source">Sources: same as above. The S&amp;P 500 is the price index, without dividends.</p>
+    </figure>
+    <p><strong>The result is not just COVID.</strong> If I drop March 2020 to December 2023, the yearly correlation is still 0.38. Before 2020 it was weaker but positive, at 0.29. Surprisingly, HCA also moves with openings over a year (correlation 0.35). Hospitals tend to post more openings when patient volumes are high, and that is good for their business too.</p>
+    <p><strong>Three periods.</strong> The table shows how each period ended.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Period</th><th class="n">Openings at start → end (thousands)</th><th class="n">AMN</th><th class="n">S&amp;P 500</th><th class="n">HCA</th></tr></thead>
+      <tbody>
+        <tr><td>Before COVID (Jan 2002 – Feb 2020)</td><td class="n">697 → 1,157</td><td class="n">+169%</td><td class="n">+157%</td><td class="n">not listed until 2011</td></tr>
+        <tr><td>COVID boom (Mar 2020 – Apr 2022)</td><td class="n">1,157 → 2,021</td><td class="n">+33%</td><td class="n">+40%</td><td class="n">+71%</td></tr>
+        <tr><td>After the boom (May 2022 – Oct 2026)</td><td class="n">2,021 → 1,534</td><td class="n">−52%</td><td class="n">+84%</td><td class="n">+129%</td></tr>
+      </tbody>
+    </table></div>
+    <p>During the boom, AMN barely moved with the overall market (beta 0.22, against 1.16 before COVID). Its same-month response to openings roughly tripled, to +0.52% per 1% (t = 1.9, 26 months). For those two years, AMN traded mostly on the labor market. After the boom, both links faded. AMN fell while the market and hospital stocks rose strongly. Hospitals benefited as the agency bills that had squeezed them shrank.</p>
+
+    <h2>Discussion</h2>
+    <p>The nursing labor market does show up in AMN's stock price, but slowly. Single months of job-openings data are noisy, and they are revised later. Investors appear to judge the trend, and they have faster information than the government survey. That includes the company's own reports, hospital earnings calls and the pay rates on travel contracts. By the time JOLTS confirms a month, the price has already moved. This is what Fama's (<a href="https://ideas.repec.org/a/bla/jfinan/v25y1970i2p383-417.html">1970</a>) efficient-markets view would predict. It also explains why the monthly links are weak while the yearly link is strong.</p>
+    <p>The boom-and-bust pattern fits how a staffing business works. Openings measure the gap hospitals cannot fill with their own staff. Agency demand grows the most when that gap grows quickly. It shrinks again as hospitals hire permanent staff, as nurses return from travel work, and as hospitals push back on agency rates. AMN's stock peaked seven months after openings did. After that, the stock fell much further than openings. Openings in October 2026 were still about 30% above their 2019 level, yet AMN traded below its pre-pandemic price. So the stock was not tracking the <em>level</em> of demand. It was tracking the <em>change</em> in demand, and investors' expectations for agency profit margins, which shrank after 2022.</p>
+    <p>The hospital result is surprising. One might expect hospital stocks to fall when openings rose, because unfilled jobs mean expensive agency bills. Instead, over a year, HCA moved <em>with</em> openings. A likely reason is that hospitals post more jobs when patient demand is strong, and strong demand is good for revenue. That effect seems to outweigh the cost of temporary staff in most years. The post-2022 period is the clearest exception to the usual pattern. Agency costs fell while patient volumes held up, so hospital stocks rose while AMN fell.</p>
+    <p>For nurses and nursing students, the practical point is that a staffing company's stock is a rough real-time gauge of the agency market. A falling price over many months signals that travel and agency work is getting harder to find, and that pay rates are likely to soften. It is not a precise month-by-month signal, and this study says nothing about whether any stock is a good investment.</p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li><strong>One company.</strong> AMN is the only large nurse-staffing company with a long public price history. Cross Country Healthcare was taken private in July 2026, so its full history was not available from Yahoo Finance. Results for one stock can reflect company-specific events, such as acquisitions, management changes or earnings surprises, as much as the labor market.</li>
+      <li><strong>A broad openings measure.</strong> The JOLTS series covers all of health care <em>and</em> social assistance, not just nursing or hospitals. A nurse-only openings series would be a sharper test, but it is not published monthly for free.</li>
+      <li><strong>Revised data.</strong> I used today's version of the JOLTS data, which includes later revisions. Investors at the time saw the first, unrevised estimates. The prediction test is therefore slightly generous to the data.</li>
+      <li><strong>Overlapping windows.</strong> The 12-month results use overlapping periods, which makes them look more certain than they are. The Newey–West errors and the non-overlapping calendar-year check address this, but 24 calendar years is still a small sample.</li>
+      <li><strong>Correlation, not cause.</strong> These tests show that the two series move together over a year. They do not prove that openings drive the stock. Both could respond to the same underlying force, such as patient volumes, COVID waves or interest rates.</li>
+      <li><strong>Simple benchmark.</strong> Excess return is measured against the S&amp;P 500 price index, which leaves out dividends, and uses no other risk factors. AMN's own adjusted prices include any splits and dividends.</li>
+      <li><strong>Free data sources.</strong> Yahoo Finance is an unofficial source and can contain errors. The main numbers here were checked for consistency, for example the peak and end-of-period prices, but not against a paid database.</li>
+    </ul>
+
+    <h2>Conclusion</h2>
+    <p>Health-care job openings and the stock of the largest U.S. nurse-staffing company move together, but only when measured over a year. In those 12-month comparisons, a 10% rise in openings went with AMN beating the market by about 11 percentage points. From month to month, the link is weak, neither series leads the other, and the published data could not have been used to predict the next month's return. The COVID-19 travel-nurse boom and its unwinding are the clearest example of the pattern, but it was present before 2020 as well.</p>
+    <p>The broader lesson for anyone mixing economics and data science is that time span matters. A relationship that is invisible in monthly data can be clear over a year. Free public data from FRED and Yahoo Finance is enough to find it. Natural next steps would be to use nurse-specific openings data, test more staffing companies with shorter histories, or use AMN's quarterly revenue as a link between the labor market and the stock.</p>
+    <p class="disclaimer">This article describes past data for education. It is not investment advice.</p>
+
+    <h2>References</h2>
+    <ul class="refs">
+      <li>AMN Healthcare. (2020, February 13). <em>AMN Healthcare announces fourth quarter and full year 2019 results</em> [Press release]. <a href="https://ir.amnhealthcare.com/2020-02-13-AMN-Healthcare-Announces-Fourth-Quarter-And-Full-Year-2019-Results">ir.amnhealthcare.com</a></li>
+      <li>AMN Healthcare. (2023, February 16). <em>AMN Healthcare announces fourth quarter and full year 2022 results</em> [Press release, Form 8-K Exhibit 99.1]. <a href="https://sec.gov/Archives/edgar/data/1142750/000095014223000435/eh230330592_ex9901.htm">sec.gov</a></li>
+      <li>Boyd, J. H., Hu, J., &amp; Jagannathan, R. (2005). The stock market's reaction to unemployment news: Why bad news is usually good for stocks. <em>Journal of Finance, 60</em>(2), 649–672. <a href="https://ideas.repec.org/a/bla/jfinan/v60y2005i2p649-672.html">RePEc</a></li>
+      <li>Fama, E. F. (1970). Efficient capital markets: A review of theory and empirical work. <em>Journal of Finance, 25</em>(2), 383–417. <a href="https://ideas.repec.org/a/bla/jfinan/v25y1970i2p383-417.html">RePEc</a></li>
+      <li>Nasdaq. (2026, July 20). <em>Trader news notice ECA2026-513: Cross Country Healthcare, Inc. (CCRN)</em>. <a href="https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-513">nasdaqtrader.com</a></li>
+      <li>National Council of State Boards of Nursing. (2023, April 13). <em>NCSBN research projects significant nursing workforce shortages and crisis</em> [News release]. <a href="https://www.ncsbn.org/news/ncsbn-research-projects-significant-nursing-workforce-shortages-and-crisis">ncsbn.org</a></li>
+      <li>Newey, W. K., &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <em>Econometrica, 55</em>(3), 703–708. <a href="https://ideas.repec.org/a/ecm/emetrp/v55y1987i3p703-08.html">RePEc</a></li>
+      <li>Romero, D., &amp; Emery, C. (2025, December 10). Aya Healthcare terminates merger agreement with Cross Country Healthcare. <em>Staffing Industry Analysts.</em> <a href="https://www.staffingindustry.com/editorial/healthcare-staffing-report/aya-healthcare-terminates-merger-agreement-with-cross-country-healthcare-">staffingindustry.com</a></li>
+      <li>Staffing Industry Analysts. (2026). Cross Country to go private in transaction valued at $437M. <a href="https://www.staffingindustry.com/editorial/healthcare-staffing-report/cross-country-to-go-private-in-transaction-valued-at-437m">staffingindustry.com</a></li>
+      <li>U.S. Bureau of Labor Statistics. (2026). <em>Job Openings and Labor Turnover Survey</em> and <em>JOLTS definitions</em>. <a href="https://www.bls.gov/jlt/">bls.gov/jlt</a>; <a href="https://www.bls.gov/jlt/jltdef.htm">bls.gov/jlt/jltdef.htm</a></li>
+      <li>U.S. Bureau of Labor Statistics. Job openings: Health care and social assistance (JTS6200JOL) and Quits: Health care and social assistance (JTS6200QUL), retrieved from FRED, Federal Reserve Bank of St. Louis, 21 December 2026. <a href="https://fred.stlouisfed.org/series/JTS6200JOL">fred.stlouisfed.org</a></li>
+      <li>Yahoo Finance. Monthly adjusted prices for AMN, HCA, UHS, THC, XLV and ^GSPC, retrieved 21 December 2026.</li>
+      <li>Yang, Y. T., &amp; Mason, D. J. (2022, January 28). COVID-19's impact on nursing shortages, the rise of travel nurses, and price gouging. <em>Health Affairs Forefront.</em> <a href="https://www.healthaffairs.org/content/forefront/covid-19-s-impact-nursing-shortages-rise-travel-nurses-and-price-gouging">healthaffairs.org</a></li>
+    </ul>
+  </article>
+  </main>
+
+  <footer><div class="wrap">&copy; 2026 Sitashma Sapkota · <a href="index.html">Back to portfolio</a></div></footer>
+
+  <script>
+    document.getElementById('theme').onclick = function () {
+      var root = document.documentElement, next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    };
+  </script>
+</body>
+</html>
